@@ -1,0 +1,28 @@
+# Optional public GitHub Actions caller. No automatic push or PR trigger.
+# Use only after approval to publish the repository and run this check.
+name: Palomar mechanical preflight
+
+"on":
+  workflow_dispatch:
+    inputs:
+      responsible:
+        description: "I am a responsible author or maintainer of this formalization."
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: ${{ inputs.responsible }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

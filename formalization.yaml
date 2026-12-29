@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Prime dependence of the exponent in the polynomial U⁵ inverse theorem"
+  description: >-
+    Suppose a polynomial U⁵ inverse estimate over F_p works in all dimensions
+    with a positive prefactor c and real exponent C, using ordinary polynomial
+    phases of degree at most four. Then p ≤ 2^(8 + 256 ⌈C⌉₊), where ⌈C⌉₊ is
+    the least nonnegative integer at least C. Thus no single exponent works
+    for every prime p > 4, even if c can depend on p. This disproves the
+    prime-uniform exponent formulation of Green's Problem 56 in Formal
+    Conjectures by taking degree four.
+  authors: ["Jakob Schwarzmaier"]
+  responsible_maintainers: ["Jakob Schwarzmaier"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30"]
+
+sources:
+  - title: "A polynomial inverse theorem for the fifth Gowers norm"
+    authors: ["Jakob Schwarzmaier"]
+    id: "https://doi.org/10.5281/zenodo.25150791"
+    type: paper
+    location: "Preprint in the v1.0.0 software archive, Proposition 23 and the accompanying degree-four Lean result"
+    relationship: adapts
+    note: >-
+      The archive credits Schwarzmaier as project lead and curator.
+      OpenAI Codex generated the argument, manuscript and original Lean proofs.
+      The written proposition discusses circle phases for every degree s ≥ 2.
+      This project ports the degree-four Lean obstruction and adapts it to
+      real exponents and the ordinary phase convention of Formal Conjectures.
+  - title: "100 open problems"
+    authors: ["Ben Green"]
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=27"
+    type: paper
+    location: "Problem 56, pp. 27–28"
+    relationship: background
+    note: >-
+      The display uses O_s(1). The accompanying update also discusses
+      results with the prime fixed. The disproof is specific to the
+      ordering of the quantifiers in the main Lean statement.
+  - title: "Formal Conjectures, Ben Green's Open Problem 56"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/d3b74b2516d5aff14ed558968a7459b6718af234/FormalConjectures/GreensOpenProblems/56.lean"
+    type: other
+    location: "Green56.green_56"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: >-
+      This is the source of the proposition negated here, the vector space,
+      the multiplicative differences, the normalized Gowers moment and the
+      ordinary phase correlation. Imports and comments were adapted.
+  - title: "An inverse theorem for the Gowers U³(G) norm"
+    authors: ["Ben Green", "Terence Tao"]
+    id: "https://arxiv.org/abs/math/0503014"
+    type: paper
+    location: "Example 2.4"
+    relationship: background
+    note: "A precedent for using a digit example at order three."
+  - title: "An equivalence between inverse sumset theorems and inverse conjectures for the U³ norm"
+    authors: ["Ben Green", "Terence Tao"]
+    id: "https://arxiv.org/abs/0906.3100"
+    type: paper
+    location: "Remark after Theorem 1.12, Lemma 2.2 and Proposition 4.2"
+    relationship: background
+    note: "Fixed-prime exponents and the use of an auxiliary character variable."
+  - title: "The exponent cannot be uniform in the prime"
+    authors: ["Chris Ozols"]
+    id: "https://coldharvest.io/run/254"
+    type: other
+    relationship: background
+    note: >-
+      ColdHarvest also reports the negation of the same universal conjecture,
+      there via degree two. See Formal Conjectures issue 12308. The present
+      degree-four obstruction uses the archived U⁵ development.
+
+related_formalizations:
+  - id: "https://github.com/jakobschw17/polynomial-gowers-u5/tree/2656ca5d1ee3a4b0f9197bc8c12c8c1f00864880"
+    relationship: adapts
+    note: >-
+      The ordinary phase obstruction comes from Classic.prime_cost and
+      Classic.nonuniform in lean/prime-lean/BoundOrdinary.lean.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d3b74b2516d5aff14ed558968a7459b6718af234/FormalConjectures/GreensOpenProblems/56.lean"
+    relationship: adapts
+    note: "The final theorem negates the entire quantified proposition in Green56.green_56."
+  - id: "https://github.com/cozuya/coldharvest-lean-proofs/blob/3cecfe6402a9e428156645f6b58dce6f9b760604/Solution/Green56.lean"
+    relationship: other
+    note: >-
+      The comparison with ColdHarvest.Green56.green_56_false was known when
+      preparing this submission. That proof specializes to s = 2.
+      No ColdHarvest result is assumed here.
+
+status:
+  scope: >-
+    The three compared results are a necessary inequality for ordinary
+    quartics, the failure of a prime-uniform exponent at s = 4, and the
+    resulting negation of the main Formal Conjectures proposition. The
+    first theorem is an implication with the inverse estimate as its
+    hypothesis. The other two are unconditional negations. This leaves
+    the all-orders fixed-prime variant separate. The Challenge has three
+    deliberate theorem holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Green56.real_cost"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "Green56.green_56_s_four_false"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "Green56.green_56_false"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "AI agents developed the argument, preprint, Lean proofs and verification tooling."
+      prompting_notes: "The human lead selected the U⁵ problem and requested critical checks and reproducibility."
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "AI agents audited the upstream formulation and prepared the Lean port, comparison proof and metadata."
+      prompting_notes: "Check quantifier order, normalization, phase convention and passage from real to natural exponents."
+  notes: >-
+    Jakob Schwarzmaier directed and curated the project and is identified as
+    the responsible human. The mathematical derivation and formalization
+    were AI-generated. The original release identifies Codex without a model
+    inventory. No independent human derivation is claimed.
+
+fidelity:
+  divergences: >-
+    The archived Lean theorem uses a natural exponent and only 0 < δ < 1/2.
+    Here one restricts the proposed bound for 0 < δ ≤ 1 to that smaller
+    range and rounds the real exponent up, which weakens its lower bound.
+    The conclusion concerns ordinary quartic phases. The general-degree
+    argument in Proposition 23 is outside the formalized scope. For the main
+    disproof, s = 4 is enough to contradict the universal quantifier over s.
+    The variant allowing the exponent to depend on p remains compatible with
+    these results.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Internal AI reviews checked the statement against Formal Conjectures,
+    including the prefactor, degree convention, threshold and prime range.
+    No independent human mathematical review is claimed. Novelty is unknown.
+
+alignment:
+  namespace: "Green56"
+  statements:
+    - source: "Degree-four prime cost in the archived formalization"
+      lean: "Green56.real_cost"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For any prime p, real C and c > 0, suppose that in every dimension
+        n ≥ 0, every complex function on F_p^n bounded in modulus by one
+        with U⁵ norm at least δ in (0,1] correlates in absolute value at
+        least c δ^C with a degree-at-most-four ordinary phase. Then
+        p ≤ 2^(8 + 256 ⌈C⌉₊). There is no positivity assumption on C here.
+    - source: "Green56.green_56 specialized to s = 4 and negated"
+      lean: "Green56.green_56_s_four_false"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        No positive real C works for every prime p > 4 even allowing a
+        separate positive c for each prime. The coefficient is chosen
+        before the dimension, function and threshold.
+    - source: "Negation of Green56.green_56 in Formal Conjectures"
+      lean: "Green56.green_56_false"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The universal claim for every degree s ≥ 1 and every prime p > s
+        fails because it would give the impossible degree-four estimate.
+        No failure at each individual degree is asserted.
+
+acknowledgements: >-
+  The project uses Lean and Mathlib and adapts statements from Formal
+  Conjectures under Apache-2.0. The formalization code is distributed under
+  Apache-2.0. The original archived manuscript is separately licensed under
+  CC BY 4.0.
